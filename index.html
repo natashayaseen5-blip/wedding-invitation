@@ -110,7 +110,10 @@ body{background:var(--ivory);color:var(--ink);font-family:"Cormorant Garamond",G
   .m4 .pic{margin:6vw -2vw 0;background:#ede8e2}
   .m4 .pic img{display:block;width:100%;height:auto}
   /* 5 countdown */
-  .m5{background:#a8b097;padding:10vw 0 9vw;--seal:min(56vw,260px)}
+  .m5{background:#a8b097;padding:10vw 0 9vw;--seal:min(20vw,84px)}
+  .m5 .seal{filter:drop-shadow(0 6px 10px rgba(80,85,57,.25))}
+  .m5 .nm2{margin:5vw 0 0;color:#fff;font-size:min(11vw,48px);line-height:1.2}
+  .m5 .dt2{margin:2vw 0 0;color:#fff;font:12px "Tenor Sans",sans-serif;letter-spacing:.3em}
   .m5 .row{display:flex;justify-content:center;gap:max(2vw,6px)}
   .m5 .col{width:min(16vw,72px)}
   .m5 .col b{display:block;font-family:"Courier New",monospace;font-weight:400;font-size:min(9.6vw,40px);line-height:1;color:#fff}
@@ -269,8 +272,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
   <span class="a lab" style="left:704px;top:81.9px;width:40.2px">Hours</span>
   <span class="a lab" style="left:781.3px;top:81.9px;width:40.2px">Minutes</span>
   <span class="a lab" style="left:847.9px;top:81.9px;width:40.2px">Seconds</span>
-  <div class="a ov" style="left:653.8px;top:133.4px;width:204.4px;height:204.4px;border-radius:50%"><img src="img/lp-seal.webp" alt="" style="left:-42px;top:-42px;width:288px;height:288px"></div>
-  <span class="a serif mono" style="left:653.8px;top:191px;width:204.4px;font-size:52px;line-height:88px;text-align:center;color:#cf948a;letter-spacing:.06em;text-shadow:0 1px 0 rgba(255,255,255,.55);white-space:nowrap">N<i class="scr" style="font-style:normal;font-size:.8em;letter-spacing:0;padding:0 .08em">&amp;</i>A</span>
+  <div class="a ov" style="left:716px;top:140px;width:80px;height:80px;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(80,85,57,.25))"><img src="img/lp-seal.webp" alt="" style="left:-16.5px;top:-16.5px;width:113px;height:113px"></div>
+  <p class="a scr" style="left:0;top:236px;width:1512px;margin:0;font-size:56px;line-height:70px;text-align:center;color:#fff;white-space:nowrap">Natasha &amp; Abdullah</p>
+  <span class="a lab" style="left:0;top:318px;width:1512px;text-align:center;font-family:'Tenor Sans',sans-serif;font-size:13px;letter-spacing:.3em;color:#fff">26 · 12 · 2026</span>
   <a class="a sans backlink" href="#home" style="left:619.3px;top:398.7px;width:273.3px;text-align:center;color:#fff;font-size:13.33px;line-height:18px;letter-spacing:.02em;text-decoration:underline">&lt; BACK TO ENVELOPE</a>
  </div>
 </section>
@@ -284,7 +288,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
    <div class="col"><b data-cd="Mi">--</b><span>Minutes</span></div>
    <div class="col"><b data-cd="S">--</b><span>Seconds</span></div>
   </div>
-  <div class="seal"><div class="ov"><img src="img/lp-seal.webp" alt=""></div><span class="mm serif">N<i class="scr" style="font-style:normal;font-size:.8em;letter-spacing:0;padding:0 .08em">&amp;</i>A</span></div>
+  <div class="seal"><div class="ov"><img src="img/lp-seal.webp" alt=""></div></div>
+  <p class="nm2 scr">Natasha &amp; Abdullah</p>
+  <p class="dt2">26 · 12 · 2026</p>
   <a class="backlink" href="#m-home">&lt; BACK TO ENVELOPE</a>
  </section>
 </div>
