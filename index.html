@@ -308,6 +308,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
  </section>
 </div>
 
+<script src="names.js"></script>
 <script>
 (function(){
   var root=document.documentElement,intro=document.getElementById("intro"),env=document.getElementById("env"),stage=document.getElementById("stage"),tex=document.getElementById("tex");
@@ -402,8 +403,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
     var mail=(window.RSVP_EMAIL||"").trim(),key=(window.RSVP_KEY||"").trim();
     if(!mail&&!key){msg.textContent="RSVP is not connected yet. Please contact the couple directly.";msg.className="fine err";return}
     var coming=pick.attending.indexOf("Regretfully")!==0;
-    var data={_subject:"RSVP: "+name+(coming?" is coming":" cannot attend"),_template:"table",_captcha:"false",
-      "Full Name":name,"Response":pick.attending};
+    var data={_subject:"RSVP ("+(window.BRIDE||"Natasha")+"): "+name+(coming?" is coming":" cannot attend"),_template:"table",_captcha:"false",
+      "Full Name":name,"Response":pick.attending,"Invitation":(window.BRIDE||"Natasha")+" & Abdullah"};
     if(coming){data["Bringing a guest"]=pick.guest;if(pick.guest==="YES")data["Guest Name"]=document.getElementById("gn").value.trim()}
     data["Dietary / allergies"]=document.getElementById("x").value.trim()||"None";
     var label=send.textContent;send.disabled=true;send.textContent="Sending…";msg.textContent="Sending your reply, this can take a few seconds…";
@@ -438,9 +439,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
   window.closeDetails=function(){if(history.state&&history.state.details)history.back();else close()};
   addEventListener("popstate",function(){if(fr)close()});
   document.addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest('a[href="details.html"]');
+    var a=e.target.closest&&e.target.closest('a[href^="details.html"]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
-    e.preventDefault();open("details.html");
+    e.preventDefault();open("details.html"+(window.BRIDE_QS||""));
   });
 })();
 </script>
