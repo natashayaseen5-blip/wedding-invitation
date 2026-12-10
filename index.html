@@ -380,8 +380,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
     e.preventDefault();msg.className="fine";
     var name=document.getElementById("n").value.trim();
     if(!name){msg.textContent="Please enter your full name.";msg.className="fine err";return}
-    var mail=(window.RSVP_EMAIL||"").trim();
-    if(!mail){msg.textContent="RSVP is not connected yet. Please contact the couple directly.";msg.className="fine err";return}
+    var mail=(window.RSVP_EMAIL||"").trim(),key=(window.RSVP_KEY||"").trim();
+    if(!mail&&!key){msg.textContent="RSVP is not connected yet. Please contact the couple directly.";msg.className="fine err";return}
     var coming=pick.attending.indexOf("Regretfully")!==0;
     var data={_subject:"RSVP: "+name+(coming?" is coming":" cannot attend"),_template:"table",_captcha:"false",
       "Full Name":name,"Response":pick.attending};
@@ -389,7 +389,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
     data["Dietary / allergies"]=document.getElementById("x").value.trim()||"None";
     var label=send.textContent;send.disabled=true;send.textContent="Sending…";msg.textContent="Sending your reply, this can take a few seconds…";
     var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},30000);
-    fetch("https://formsubmit.co/ajax/"+encodeURIComponent(mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+    if(key){data.access_key=key;data.subject=data._subject;data.from_name="Wedding RSVP";delete data._subject;delete data._template;delete data._captcha}
+    var fd;if(key){fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])})}
+    fetch(key?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/"+encodeURIComponent(mail),key?{method:"POST",body:fd,signal:ctl?ctl.signal:undefined}:{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==="false"||j.success===false){var e=new Error(j.message||"Request failed");e.fs=1;throw e}return j})})
       .then(function(){clearTimeout(timer);msg.textContent="";f.hidden=true;f.style.display="none";var d=document.getElementById("done");d.hidden=false;try{d.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}})
       .catch(function(err){clearTimeout(timer);send.disabled=false;send.textContent=label;var m=(err&&err.fs)?String(err.message).slice(0,160):(err&&err.name==="AbortError")?"It took too long. Please try again.":"Please check your connection and try again.";msg.textContent="Sorry, your reply could not be sent. "+m;msg.className="fine err";try{console.error("RSVP",err)}catch(x){}});
