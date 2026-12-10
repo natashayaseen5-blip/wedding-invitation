@@ -267,6 +267,17 @@ body{background:var(--ivory);color:var(--ink);font-family:"Cormorant Garamond",G
   addEventListener("scroll",onScroll,{passive:true});onScroll();
 })();
 </script>
+<script>
+/* Inside the main page's layer: go back by closing the layer; the main page plays the music. */
+(function(){
+  var inLayer=false;try{inLayer=window.top!==window&&typeof window.parent.closeDetails==="function"}catch(e){}
+  window.IN_LAYER=inLayer;if(!inLayer)return;
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="index.html"]');
+    if(!a)return;e.preventDefault();window.parent.closeDetails();
+  });
+})();
+</script>
 <script src="music.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 /* Background music: plays ./song.mp3 if present, otherwise a soft synthesized music-box melody. */
 (function () {
+  if (window.IN_LAYER) return; // the main page underneath is already playing
   var KEY = "wmusic";
   var want = null;
   try { want = sessionStorage.getItem(KEY); } catch (e) {}
