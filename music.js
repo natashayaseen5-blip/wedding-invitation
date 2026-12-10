@@ -71,10 +71,10 @@
       try { var t0 = parseFloat(sessionStorage.getItem("wmusic_t") || "0"); if (t0 > 0) audio.addEventListener("loadedmetadata", function () { try { audio.currentTime = t0 % (audio.duration || 1e9); } catch (e) {} }, { once: true }); } catch (e) {}
       audio.addEventListener("error", function () { audio = null; useSynth = true; if (playing) startSynth(); });
     }
-    var p = audio.play(); if (p && p.catch) p.catch(function () { if (!useSynth) { playing = false; setUI(); } });
+    var p = audio.play(); if (p && p.then) p.then(function () { if (typeof done === "function") done(); }, function () { if (!useSynth) { playing = false; setUI(); } });
   }
   function pause() {
-    playing = false; setUI(); save();
+    playing = false; want = "off"; setUI(); save();
     if (audio) audio.pause();
     if (useSynth) stopSynth();
   }
@@ -82,13 +82,17 @@
 
   addEventListener("pagehide", function () { try { if (audio) sessionStorage.setItem("wmusic_t", String(audio.currentTime || 0)); } catch (e) {} });
   // continue straight away if the guest already had music on (other page); if the browser blocks it, the first tap starts it
-  if (want === "on") play();
-  // start on first user gesture (envelope click or any tap) unless the guest turned it off
-  function first() {
-    document.removeEventListener("click", first, true);
-    if (want !== "off" && !playing) play();
+  // try to start as soon as the page opens (allowed by some browsers), unless the guest turned it off
+  if (want !== "off") play();
+  // browsers that block sound until the guest interacts: start on the very first touch, click or key press anywhere
+  var EV = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  function first(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#mbtn")) return; // the music button handles itself
+    if (want === "off" || playing) { if (playing) done(); return; }
+    play();
   }
-  document.addEventListener("click", first, true);
+  function done() { EV.forEach(function (t) { document.removeEventListener(t, first, true); }); }
+  EV.forEach(function (t) { document.addEventListener(t, first, true); });
   // pause when the tab is hidden
   document.addEventListener("visibilitychange", function () {
     if (!playing) return;
