@@ -387,11 +387,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
       "Full Name":name,"Response":pick.attending};
     if(coming){data["Bringing a guest"]=pick.guest;if(pick.guest==="YES")data["Guest Name"]=document.getElementById("gn").value.trim()}
     data["Dietary / allergies"]=document.getElementById("x").value.trim()||"None";
-    send.disabled=true;msg.textContent="Sending…";
-    fetch("https://formsubmit.co/ajax/"+encodeURIComponent(mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+    var label=send.textContent;send.disabled=true;send.textContent="Sending…";msg.textContent="Sending your reply, this can take a few seconds…";
+    var ctl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctl)ctl.abort()},30000);
+    fetch("https://formsubmit.co/ajax/"+encodeURIComponent(mail),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==="false"||j.success===false){var e=new Error(j.message||"Request failed");e.fs=1;throw e}return j})})
-      .then(function(){f.hidden=true;document.getElementById("done").hidden=false})
-      .catch(function(err){send.disabled=false;var m=(err&&err.fs)?String(err.message).slice(0,160):"Please check your connection and try again.";msg.textContent="Sorry, your reply could not be sent. "+m;msg.className="fine err";try{console.error("RSVP",err)}catch(x){}});
+      .then(function(){clearTimeout(timer);msg.textContent="";f.hidden=true;f.style.display="none";var d=document.getElementById("done");d.hidden=false;try{d.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}})
+      .catch(function(err){clearTimeout(timer);send.disabled=false;send.textContent=label;var m=(err&&err.fs)?String(err.message).slice(0,160):(err&&err.name==="AbortError")?"It took too long. Please try again.":"Please check your connection and try again.";msg.textContent="Sorry, your reply could not be sent. "+m;msg.className="fine err";try{console.error("RSVP",err)}catch(x){}});
   });
 })();
 </script>
