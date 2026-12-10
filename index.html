@@ -253,7 +253,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
         <button class="send scr" id="send" type="submit">Confirm Attendance</button>
         <p class="fine" id="msg" role="status"></p>
       </form>
-      <div id="done" hidden><h2 class="scr ttl">Thank you!</h2><p class="scr thx">Your reply has been sent to Natasha &amp; Abdullah.<br>We can’t wait to celebrate with you.</p></div>
+      <div id="done" hidden><h2 class="scr ttl">Thank you!</h2><p class="scr thx">Your reply has been sent to Natasha &amp; Abdullah.<br><span id="dmsg">We can’t wait to celebrate with you.</span></p></div>
     </div>
   </div>
 </section>
@@ -393,7 +393,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #a8b097;outline-offset
     var fd;if(key){fd=new FormData();Object.keys(data).forEach(function(k){fd.append(k,data[k])})}
     fetch(key?"https://api.web3forms.com/submit":"https://formsubmit.co/ajax/"+encodeURIComponent(mail),key?{method:"POST",body:fd,signal:ctl?ctl.signal:undefined}:{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==="false"||j.success===false){var e=new Error(j.message||"Request failed");e.fs=1;throw e}return j})})
-      .then(function(){clearTimeout(timer);msg.textContent="";f.hidden=true;f.style.display="none";var d=document.getElementById("done");d.hidden=false;try{d.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}})
+      .then(function(){clearTimeout(timer);msg.textContent="";f.hidden=true;f.style.display="none";var d=document.getElementById("done");if(!coming)document.getElementById("dmsg").textContent="We’re sorry you can’t make it, and we’ll miss you.";d.hidden=false;try{d.scrollIntoView({behavior:"smooth",block:"center"})}catch(x){}})
       .catch(function(err){clearTimeout(timer);send.disabled=false;send.textContent=label;var m=(err&&err.fs)?String(err.message).slice(0,160):(err&&err.name==="AbortError")?"It took too long. Please try again.":"Please check your connection and try again.";msg.textContent="Sorry, your reply could not be sent. "+m;msg.className="fine err";try{console.error("RSVP",err)}catch(x){}});
   });
 })();
